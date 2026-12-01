@@ -1,12 +1,13 @@
 # Hungarian Grocery Promotion Monitoring
 
 Large Scale Data Analytics final project  
-**Team:** [Add names]  
-**Dashboard:** [Add a link to the Power BI file in the repository]
+**Name:** Asel Aitkulova
+**Neptun code:** XYB1KH  
+**Dashboard:** example_output_dashboard.png (made with PowerBI)
 
 ## 1. Business problem
 
-Grocery category managers need to know which products and categories competitors are promoting each week and which of their own promotions warrant a closer look. Checking individual leaflets takes time, and higher sales volume during a promotion can still come with lower gross profit.
+Grocery category managers need to know which products and categories competitors are promoting each week and which of their own promotions need a closer look. Checking individual leaflets one-by-one takes time, and higher sales volume during a promotion can still come with lower gross profit.
 
 This project builds a repeatable workflow that collects Hungarian grocery leaflet offers, compares promotion activity across retailers, and demonstrates how a category manager could review sales and gross profit against a baseline. Monthly food inflation provides economic context for the weekly analysis.
 
