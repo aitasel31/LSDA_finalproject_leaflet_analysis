@@ -42,7 +42,7 @@ EventBridge Scheduler starts leaflet collection every Friday at 09:00 Budapest t
 
 ### Operating costs
 
-The estimate uses US East (N. Virginia), region `us-east-1`, and assumes a five-Friday month.
+The estimate uses US East (N. Virginia), region `us-east-1`, and assumes a five-Friday month. Calculated the estimated cost with calculator.aws, see [Cost Estimation](./screenshots/cost_estimation.pdf).
 
 | AWS service | Monthly usage assumed | Estimated monthly cost (USD) |
 | --- | --- | ---: |
