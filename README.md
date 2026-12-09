@@ -132,7 +132,7 @@ I checked that the generated CSV contained the intended weeks, products, and sal
 
 ## 7. Example results and interpretation
 
-[Preview the dashboard (PDF)](./powerbi/output_dashboards.pdf)
+[Preview the dashboard (PDF)](./results/output_dashboards.pdf)
 
 - **Featured offers:** In week 48 of 2026, Meat & fish accounted for 38.46% of ALDI’s classified featured food offers (5 of 13), compared with 30.77% at SPAR (8 of 26). ALDI devoted a larger share of its featured offers to the category, while SPAR featured more offers in absolute terms. All five observed retailers featured Meat & fish that week, making it a category worth monitoring for competitor activity.
 - **Simulated promotion review:** In week 48, the simulated 500 g chicken breast promotion sold 130 units, 31.31% above its non-promotion baseline of 99 units. Gross profit was HUF 21,150 below baseline. This promotion would warrant a review because the extra volume did not translate into higher gross profit.
