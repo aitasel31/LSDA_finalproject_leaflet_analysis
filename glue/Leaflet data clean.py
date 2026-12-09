@@ -170,7 +170,7 @@ fallback_rules = [
     (
         "Meat & fish",
         r"csirke\w*|pulyka\w*|sertés\w*|marha\w*|borjú\w*|kacsa\w*|"
-        r"liba\w*|sonka\w*|bacon|szalámi\w*|téliszalámi|\wkolbász\w*|"
+        r"liba\w*|sonka\w*|bacon|szalámi\w*|téliszalámi|\w*kolbász\w*|"
         r"virsli\w*|szalonna|tarja|karaj|lapocka|disznótoros|"
         r"lazac\w*|tonhal\w*|pangasius\w*|pisztráng|tőkehal|"
         r"szardínia|halfilé|garnéla",
