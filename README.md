@@ -2,13 +2,21 @@
 
 Large Scale Data Architectures final project  
 **Name:** Asel Aitkulova  
-**Dashboard:** [Power BI file](./powerbi/output_dashboards.pbix) · [PDF preview](./powerbi/output_dashboards.pdf)
+**Dashboard:** [Power BI file](./powerbi/output_dashboards.pbix) ([PDF preview](./powerbi/output_dashboards.pdf))
 
-## 1. Business problem
+## 1. Business problem and Use case
 
 Grocery category managers need to know which products and categories competitors are promoting each week and which of their own promotions need a closer look. Checking individual leaflets one by one takes time, and higher sales volume during a promotion can still come with lower gross profit.
 
 This project builds a repeatable workflow that collects Hungarian grocery leaflet offers, compares promotion activity across retailers, and demonstrates how a category manager could review sales and gross profit against a baseline. Monthly category-level inflation figures provide economic context for the historical analysis.
+
+### Use case
+
+A pricing manager at Retailer N, a fictional Hungarian supermarket, wants to decide which promotions to repeat and which to adjust. Each week, the manager compares the units sold and gross profit of their own promotions with the same products’ average results in non-promotion weeks. If a promotion sold more units but earned less gross profit, the manager flags it for review. The manager also flags promotions whose gross profit fell below that baseline. This includes cases where the promotion sold more units but earned less gross profit than usual.
+
+The dashboard then shows how many competitors featured the same food category that week. The manager can open the detailed leaflet data to see whether competitors advertised a comparable product and, where pack sizes are available, compare prices per kilogram. This helps the manager decide whether to test a different promotional price the next time.
+
+The KSH dataset provides monthly year-over-year price changes by food group. We map the official KSH groups to our leaflet categories so managers can review inflation alongside competitor promotion activity. For example, if prices in a category are rising and competitors feature it frequently, the manager can review supplier costs, expected sales, and gross profit before deciding whether to promote it.
 
 ## 2. Stakeholders and business value
 
@@ -38,6 +46,12 @@ Retailer coverage includes **Lidl, ALDI, SPAR, INTERSPAR, PENNY, Tesco hypermark
 4. **Reporting.** A single Power BI page presents the category-share matrix, offer breakdowns, simulated sales review, KPI cards, and monthly category-level inflation. The week slicer filters the weekly promotion and sales results.
 
 EventBridge Scheduler starts leaflet collection every Friday at 17:00 Budapest time (Europe/Budapest). A second schedule checks for the S3 completion record at 17:15, giving the collector 15 minutes to finish. The monitoring Lambda uses Amazon SNS to report whether the expected S3 completion record was present by the deadline. KSH ingestion is scheduled for 09:00 on the 10th of each month, also in Budapest time.
+
+### How the data sources connect
+I summarized competitor leaflet offers by ISO week and food category, then joined that summary to each simulated product promotion using the same week and category. This lets a pricing manager compare the product’s units sold and gross profit during the promotion with its averages from non-promotion weeks. The manager can also see how many competitors advertised the same category that week. If leaflet data is unavailable for a week, the competitor fields stay blank.
+
+I also mapped KSH food groups to the leaflet categories and displayed their monthly year-over-year price changes in a separate chart. This gives the manager broader price context when reviewing promotions.
+
 
 ### Operating costs
 
@@ -78,7 +92,7 @@ QuickSight was unavailable under my subscription. The QuickSight figures show a 
 | --- | --- | --- | --- | --- |
 | On-time leaflet ingestion | Scheduled runs completed by 17:15 Budapest time ÷ all scheduled runs × 100. Target: 100% within the 15-minute window. | Alerts the reporting team when the weekly leaflet data may be late. | EventBridge schedule timestamps and S3 completion records under `monitoring/leaflets/`. The monitoring Lambda checks each run and sends an SNS email. | I verified both email outcomes in test runs. A monthly on-time rate still needs to be calculated from scheduled runs. |
 | KSH data freshness | Compare the latest KSH month published with the latest `reference_month` available in Athena. Target: the latest published month available within one business day of collection. | Helps analysts see whether the inflation figures reflect the latest available release. | KSH source release and Query 03, `03_food_inflation_history_kpis.csv`: `reference_month`. Use the Glue completion timestamp to check the one-day target. | The Athena export contains October 2026 data. This confirms that the month reached Athena. Measuring refresh turnaround requires the collection and Glue completion timestamps. |
-| Leaflet classification rate | Offers assigned a category ÷ all extracted featured offers × 100. Target: at least 90%. `Non-food` counts as classified, while `Unclassified` and blank values do not. | Shows how much extracted data can be grouped for analysis and flags when category rules may need updating. | Calculated from the Athena export `leaflets_table.csv`: `food_category`, before the food-only KPI filters. | **181 of 182 offers were classified (99.45%)**. One offer was marked `Unclassified`. |
+| Leaflet classification rate | Offers assigned a category ÷ all extracted featured offers × 100. Target: at least 90%. `Non-food` counts as classified, while `Unclassified` and blank values do not. | Shows how much extracted data can be grouped for analysis and flags when category rules may need updating. | Calculated from the Athena export `leaflets_table.csv`: `food_category`, before the food-only KPI filters. | **263 of 286 offers were classified (91.96%)**. |
 | Monthly AWS pipeline cost | Compare project-attributable monthly AWS charges with a proposed budget of **USD 0.10**. | Shows whether routine operation fits the budget and leaves room for reruns and extra queries. | AWS Pricing Calculator for planning and project-attributable AWS billing for actual spend. | The implemented AWS pipeline is estimated at **USD 0.04/month**, or **40% of budget**. The optional QuickSight scenario is priced separately. |
 
 ## 6. Implementation and repeatability
@@ -92,6 +106,8 @@ QuickSight was unavailable under my subscription. The QuickSight figures show a 
 | Athena | [Table definitions, the KSH category mapping view, and Queries 01–03](./athena/). |
 | Power BI | [Power BI file](./powerbi/output_dashboards.pbix) and [dashboard preview](./powerbi/output_dashboards.pdf). |
 
+New leaflet files trigger the leaflet Glue job. KSH ingestion is scheduled, KSH cleaning is manual, and I export the Athena results and refresh Power BI manually.
+
 ### Repeatability test
 
 I ran the leaflet collector twice on 1 December 2026. CloudWatch recorded both runs, and each produced a separate S3 completion record.
@@ -103,9 +119,10 @@ I ran the leaflet collector twice on 1 December 2026. CloudWatch recorded both r
 
 The second run shows how the collector handles existing leaflets. It found eligible leaflets and saved zero new HTML files.
 
-I also tested the missing-record case. At the 16:45 deadline, the monitor could not find the completion record for the expected 16:30 run, so SNS sent an error email. This verified that the monitoring function reports both on-time completion and a missing record.
+I also tested the missing-record case. At the 16:45 deadline, the monitor could not find the completion record for the expected 16:30 run, so SNS sent an **error email**. This verified that the monitoring function reports both on-time completion and a missing record.
 
-All times in the table are in Budapest local time. The S3 record names use UTC. [S3 completion records](./screenshots/leaflet%20monitoring.png) · [Success email](./screenshots/success%20sns.png) · [Error email](./screenshots/error%20sns.png)
+All times in the table are in Budapest local time. The S3 record names use UTC (-1 hour). [S3 completion records](./screenshots/leaflet%20monitoring.png) · [Success email](./screenshots/success%20sns.png) · [Error email](./screenshots/error%20sns.png)
+
 
 ### GenAI prompt for synthetic sales
 
