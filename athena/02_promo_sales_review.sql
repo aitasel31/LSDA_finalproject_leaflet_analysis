@@ -4,10 +4,11 @@ WITH sales AS (
         product_id,
         product_name,
         food_category,
-        own_promotion_flag,
-        units_sold,
-        net_sales_huf,
-        net_sales_huf - cost_of_goods_sold_huf AS gross_profit_huf
+        CAST(own_promotion_flag AS INTEGER) AS own_promotion_flag,
+        CAST(units_sold AS BIGINT) AS units_sold,
+        CAST(net_sales_huf AS BIGINT) AS net_sales_huf,
+        CAST(net_sales_huf AS BIGINT)
+            - CAST(cost_of_goods_sold_huf AS BIGINT) AS gross_profit_huf
     FROM grocery_promo.synthetic_weekly_sales
     WHERE food_category NOT IN ('Unclassified', 'Non-food', '')
 ),
