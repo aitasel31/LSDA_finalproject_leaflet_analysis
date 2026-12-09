@@ -126,7 +126,7 @@ All times in the table are in Budapest local time. The S3 record names use UTC (
 
 ### GenAI prompt for synthetic sales
 
-> Generate a synthetic weekly sales CSV for a fictional Hungarian grocery retailer covering October and November 2026 and the first two December reporting weeks, using ISO weeks W40 through W50. Use 10 products with Hungarian names and one row per product per week. Include promotion and non-promotion weeks for each product, and simulate units sold, sales after discounts excluding VAT, and cost of goods sold in HUF. Do not include the food category so it can be derived using the same Glue categorization logic as the leaflet data.
+> Generate a synthetic weekly sales CSV for a fictional Hungarian grocery retailer covering October and November 2026 and the first two December reporting weeks, using ISO weeks W40 through W50. Use 10 products with Hungarian names and one row per product per week. Include promotion and non-promotion weeks for each product, and simulate units sold, sales after discounts excluding VAT, and cost of goods sold in HUF. Do not include the food category so it can be derived using Glue.
 
 I checked that the generated CSV contained the intended weeks, products, and sales fields. I then uploaded it to S3 and created a Glue job to clean it.
 
