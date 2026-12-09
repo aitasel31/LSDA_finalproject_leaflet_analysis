@@ -104,7 +104,7 @@ QuickSight was unavailable under my subscription. The QuickSight figures show a 
 | Leaflet ingestion check | `check-weekly-leaflet-ingestion.py` |
 | Scheduling and monitoring | [Leaflet collection schedule](./screenshots/leaflet_ingestion_scheduler.png), [leaflet deadline check schedule](./screenshots/leaflet_ingestion_check_scheduler.png), and [KSH collection schedule](./screenshots/ksh_scheduler.png). |
 | Athena | [Table definitions, the KSH category mapping view, and Queries 01–03](./athena/), [Result CSVs](./results/). |
-| Power BI | [Power BI file](./powerbi/output_dashboards.pbix) and [dashboard preview](./powerbi/output_dashboards.pdf). |
+| Power BI | [Power BI file](./results/output_dashboards.pbix) and [dashboard preview](./results/output_dashboards.pdf). |
 
 New leaflet files trigger the leaflet Glue job. KSH ingestion is scheduled, KSH cleaning is manual, and I export the Athena results and refresh Power BI manually.
 
