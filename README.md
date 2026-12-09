@@ -2,7 +2,7 @@
 
 Large Scale Data Architectures final project  
 **Name:** Asel Aitkulova  
-**Dashboard:** [Power BI file](./powerbi/output_dashboards.pbix) ([PDF preview](./powerbi/output_dashboards.pdf))
+**Dashboard:** [Power BI file](./results/output_dashboards.pbix) ([PDF preview](./results/output_dashboards.pdf))
 
 ## 1. Business problem and Use case
 
